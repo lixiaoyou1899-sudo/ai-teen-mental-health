@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 青少年心理健康平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "仿宋", "微软雅黑", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* 评估问卷样式 */
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 15px;
+        }
+        
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .option {
+            display: block;
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            background: #f5f5ff;
+        }
+        
+        .option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+        
+        /* 风险等级样式 */
+        .risk-level {
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+        
+        .risk-low {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+        }
+        
+        .risk-medium {
+            background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+            color: #333;
+        }
+        
+        .risk-high {
+            background: linear-gradient(135deg, #cb2d3e 0%, #ef473a 100%);
+            color: white;
+        }
+        
+        .risk-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+        
+        .risk-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        /* 情绪记录样式 */
+        .mood-entry {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+        
+        .mood-icon {
+            font-size: 30px;
+            margin-right: 15px;
+        }
+        
+        .mood-info {
+            flex: 1;
+        }
+        
+        .mood-date {
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .mood-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 150px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .chart-bar {
+            width: 30px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            border-radius: 5px 5px 0 0;
+            transition: height 0.5s;
+        }
+        
+        .chart-label {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        /* AI 建议样式 */
+        .suggestion-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+        
+        .suggestion-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* 动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #999;
+            margin-bottom: 30px;
+        }
+        
+        .features {
+            margin: 20px 0;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+        
+        .feature-icon {
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: #ddd;
+            border-radius: 50%;
+            margin: 0 5px;
+        }
+        
+        .dot.active {
+            background: #667eea;
+        }
+        
+        .emergency-card {
+            background: #ffebee;
+            border: 2px solid #f44336;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .emergency-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #f44336;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 -->
+        <div id="page-home" class="page active">
+            <div class="card">
+                <h1>🌱 AI 青少年心理健康平台</h1>
+                <p class="subtitle">Demo 级演示</p>
+                
+                <p>这是一个专注于青少年心理健康的智能平台，通过 AI 技术为您提供：</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <span class="feature-icon">📝</span>
+                        <span>专业心理评估</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">📊</span>
+                        <span>日常情绪监测</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🤖</span>
+                        <span>AI 智能介入建议</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🏥</span>
+                        <span>专业转诊支持</span>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 14px; color: #999;">
+                    ⚠️ 本 Demo 仅用于演示，不涉及医学诊断
+                </p>
+                
+                <button class="btn" onclick="goTo('assessment')">开始评估</button>
+            </div>
+        </div>
+        
+        <!-- 心理评估页 -->
+        <div id="page-assessment" class="page">
+            <div class="card">
+                <h2>📝 初始心理评估</h2>
+                <p>请根据您最近一周的情况选择最符合的选项</p>
+                
+                <div class="progress-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                
+                <div class="question">
+                    <div class="question-title">1. 最近一周，您的心情总体来说：</div>
+                    <label class="option" onclick="selectOption(this, 1)">大部分时间都很好</label>
+                    <label class="option" onclick="selectOption(this, 2)">有时好，有时不好</label>
+                    <label class="option" onclick="selectOption(this, 3)">大部分时间不太好</label>
+                    <label class="option" onclick="selectOption(this, 4)">一直都很糟糕</label>
+                </div>
+                
+                <div class="question">
+                    <div class="question-title">2. 您是否经常感到焦虑或担心？</div>
+                    <label class="option" onclick="selectOption(this, 1)">很少</label>
+                    <label class="option" onclick="selectOption(this, 2)">偶尔会有</label>
+                    <label class="option" onclick="selectOption(this, 3)">经常感到焦虑</label>
+                    <label class="option" onclick="selectOption(this, 4)">一直都很焦虑</label>
+                </div>
+                
+                <div class="question">
+                    <div class="question-title">3. 您的睡眠质量如何？</div>
+                    <label class="option" onclick="selectOption(this, 1)">很好</label>
+                    <label class="option" onclick="selectOption(this, 2)">还可以</label>
+                    <label class="option" onclick="selectOption(this, 3)">不太好</label>
+                    <label class="option" onclick="selectOption(this, 4)">很差</label>
+                </div>
+                
+                <button class="btn" onclick="submitAssessment()">提交评估</button>
+                <button class="btn btn-secondary" onclick="goTo('home')">返回</button>
+            </div>
+        </div>
+        
+        <!-- 风险等级页 -->
+        <div id="page-risk" class="page">
+            <div class="card">
+                <h2>📊 您的风险等级</h2>
+                
+                <div class="risk-level risk-low" id="risk-display">
+                    <div class="risk-icon">😊</div>
+                    <div class="risk-title">低风险</div>
+                    <p>您的心理状态整体良好继续保持健康的生活习惯</p>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <h3>评估摘要：</h3>
+                    <p>• 情绪状态：良好</p>
+                    <p>• 焦虑程度：低</p>
+                    <p>• 睡眠质量：正常</p>
+                </div>
+                
+                <button class="btn" onclick="goTo('monitor')">进入日常监测</button>
+                <button class="btn btn-secondary" onclick="goTo('home')">返回首页</button>
+            </div>
+        </div>
+        
+        <!-- 日常监测页 -->
+        <div id="page-monitor" class="page">
+            <div class="card">
+                <h2>📊 日常心理监测</h2>
+                <p>记录今日情绪</p>
+                
+                <div class="question">
+                    <div class="question-title">今天您的心情是：</div>
+                    <label class="option" onclick="selectMood('😊')">😊 开心</label>
+                    <label class="option" onclick="selectMood('😐')">😐 一般</label>
+                    <label class="option" onclick="selectMood('😔')">😔 难过</label>
+                    <label class="option" onclick="selectMood('😰')">😰 焦虑</label>
+                    <label class="option" onclick="selectMood('😤')">😤 生气</label>
+                </div>
+                
+                <h3 style="margin: 20px 0;">本周情绪趋势</h3>
+                <div class="mood-chart">
+                    <div>
+                        <div class="chart-bar" style="height: 80px;"></div>
+                        <div class="chart-label">周一</div>
+                    </div>
+                    <div>
+                        <div class="chart-bar" style="height: 100px;"></div>
+                        <div class="chart-label">周二</div>
+                    </div>
+                    <div>
+                        <div class="chart-bar" style="height: 70px;"></div>
+                        <div class="chart-label">周三</div>
+                    </div>
+                    <div>
+                        <div class="chart-bar" style="height: 90px;"></div>
+                        <div class="chart-label">周四</div>
+                    </div>
+                    <div>
+                        <div class="chart-bar" style="height: 60px;"></div>
+                        <div class="chart-label">周五</div>
+                    </div>
+                    <div>
+                        <div class="chart-bar" style="height: 85px;"></div>
+                        <div class="chart-label">周六</div>
+                    </div>
+                    <div>
+                        <div class="chart-bar" style="height: 75px;"></div>
+                        <div class="chart-label">周日</div>
+                    </div>
+                </div>
+                
+                <h3 style="margin: 20px 0;">最近记录</h3>
+                <div class="mood-entry">
+                    <span class="mood-icon">😊</span>
+                    <div class="mood-info">
+                        <div>心情良好</div>
+                        <div class="mood-date">今天 09:30</div>
+                    </div>
+                </div>
+                <div class="mood-entry">
+                    <span class="mood-icon">😐</span>
+                    <div class="mood-info">
+                        <div>有点疲惫</div>
+                        <div class="mood-date">昨天 22:15</div>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="goTo('suggestion')">查看 AI 建议</button>
+                <button class="btn btn-secondary" onclick="goTo('risk')">返回</button>
+            </div>
+        </div>
+        
+        <!-- AI 建议页 -->
+        <div id="page-suggestion" class="page">
+            <div class="card">
+                <h2>🤖 AI 介入建议</h2>
+                
+                <div class="suggestion-card">
+                    <div class="suggestion-title">
+                        <span style="margin-right: 10px;">💡</span>
+                        今日建议
+                    </div>
+                    <p>根据您的情绪记录，建议您：</p>
+                    <p>• 今天天气很好，可以出去散步晒晒太阳</p>
+                    <p>• 尝试进行 10 分钟的深呼吸练习</p>
+                    <p>• 可以找朋友聊聊天，分享一下心情</p>
+                </div>
+                
+                <div class="suggestion-card">
+                    <div class="suggestion-title">
+                        <span style="margin-right: 10px;">📖</span>
+                        心理小知识
+                    </div>
+                    <p>研究发现，每天保持 7-8 小时睡眠有助于情绪稳定。规律的运动可以有效降低焦虑水平。</p>
+                </div>
+                
+                <div class="suggestion-card">
+                    <div class="suggestion-title">
+                        <span style="margin-right: 10px;">🧘</span>
+                        放松练习
+                    </div>
+                    <p>尝试 4-7-8 呼吸法：吸气 4 秒，屏住呼吸 7 秒，呼气 8 秒，重复 3 次。</p>
+                </div>
+                
+                <button class="btn" onclick="goTo('home')">完成</button>
+                <button class="btn btn-secondary" onclick="goTo('monitor')">返回监测</button>
+            </div>
+        </div>
+        
+        <!-- 高风险转诊页 -->
+        <div id="page-emergency" class="page">
+            <div class="card">
+                <h2>🏥 专业帮助</h2>
+                
+                <div class="emergency-card">
+                    <div style="font-size: 50px;">🆘</div>
+                    <h3>建议寻求专业帮助</h3>
+                    <p>您的评估结果显示可能需要专业心理支持</p>
+                </div>
+                
+                <div style="margin: 20px 0;">
+                    <h3>推荐行动：</h3>
+                    <p>• 联系学校心理老师</p>
+                    <p>• 前往医院心理科就诊</p>
+                    <p>• 拨打心理援助热线</p>
+                </div>
+                
+                <div class="emergency-number">
+                    📞 24小时援助热线：400-161-9995
+                </div>
+                
+                <p style="font-size: 14px; color: #999;">
+                    如果您有立即的危险，请拨打 120 或前往最近医院急诊
+                </p>
+                
+                <button class="btn" onclick="goTo('home')">返回首页</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentAnswers = {};
+        let currentMood = null;
+        
+        function goTo(pageId) {
+            // 隐藏所有页面
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            // 显示目标页面
+            document.getElementById('page-' + pageId).classList.add('active');
+        }
+        
+        function selectOption(element, value) {
+            // 取消同组其他选项的选中状态
+            const siblings = element.parentElement.querySelectorAll('.option');
+            siblings.forEach(opt => opt.classList.remove('selected'));
+            // 选中当前选项
+            element.classList.add('selected');
+            // 记录答案
+            const questionIndex = Array.from(element.parentElement.parentElement.children).indexOf(element.parentElement);
+            currentAnswers[questionIndex] = value;
+        }
+        
+        function selectMood(mood) {
+            currentMood = mood;
+            alert('已记录您今天的心情：' + mood);
+        }
+        
+        function submitAssessment() {
+            // 模拟计算风险等级
+            let total = 0;
+            Object.values(currentAnswers).forEach(v => total += v);
+            
+            const riskDisplay = document.getElementById('risk-display');
+            
+            if (total <= 5) {
+                riskDisplay.className = 'risk-level risk-low';
+                riskDisplay.innerHTML = `
+                    <div class="risk-icon">😊</div>
+                    <div class="risk-title">低风险</div>
+                    <p>您的心理状态整体良好，请继续保持</p>
+                `;
+            } else if (total <= 8) {
+                riskDisplay.className = 'risk-level risk-medium';
+                riskDisplay.innerHTML = `
+                    <div class="risk-icon">😐</div>
+                    <div class="risk-title">中风险</div>
+                    <p>建议关注自身情绪变化，必要时寻求帮助</p>
+                `;
+            } else {
+                riskDisplay.className = 'risk-level risk-high';
+                riskDisplay.innerHTML = `
+                    <div class="risk-icon">😰</div>
+                    <div class="risk-title">高风险</div>
+                    <p>建议尽快寻求专业心理支持</p>
+                `;
+            }
+            
+            goTo('risk');
+        }
+    </script>
+</body>
+</html>
