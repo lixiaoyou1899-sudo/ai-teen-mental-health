@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width,-width=device-width, initial-scale=1.0">
     <title>AI 青少年心理健康平台</title>
     <style>
         * {
@@ -12,73 +12,95 @@
         }
         
         body {
-            font-family: "仿宋", "微软雅黑", sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: "PingFang SC", "微软雅黑", sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             min-height: 100vh;
-            color: #333;
+            color: #fff;
         }
         
         .container {
-            max-width: 600px;
+            max-width: 480px;
             margin: 0 auto;
             padding: 20px;
         }
         
         .card {
-            background: white;
-            border-radius: 20px;
-            padding: 30px;
-            margin-bottom: 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
         
         h1 {
             text-align: center;
-            color: #667eea;
-            margin-bottom: 10px;
-            font-size: 28px;
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            font-size: 26px;
         }
         
         h2 {
-            color: #667eea;
-            margin-bottom: 20px;
-            font-size: 22px;
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            font-size: 20px;
         }
         
         p {
-            line-height: 1.8;
-            margin-bottom: 15px;
-            color: #555;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.8);
         }
         
         .btn {
             display: block;
             width: 100%;
-            padding: 15px 30px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
             color: white;
             border: none;
             border-radius: 50px;
-            font-size: 18px;
+            font-size: 16px;
             cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: all 0.3s;
             text-align: center;
             text-decoration: none;
-            margin-top: 20px;
+            margin-top: 16px;
+            font-weight: 500;
         }
         
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 8px 25px rgba(0, 210, 255, 0.3);
         }
         
         .btn-secondary {
-            background: #f0f0f0;
-            color: #666;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
         
         .btn-secondary:hover {
-            background: #e0e0e0;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #00d2ff;
+            color: #00d2ff;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
         }
         
         .page {
@@ -87,45 +109,261 @@
         
         .page.active {
             display: block;
+            animation: fadeIn 0.4s ease;
         }
         
-        /* 评估问卷样式 */
-        .question {
-            margin-bottom: 25px;
-            padding: 20px;
-            background: #f9f9f9;
-            border-radius: 15px;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
-        .question-title {
-            font-weight: bold;
-            margin-bottom: 15px;
-            color: #333;
-        }
-        
-        .option {
-            display: block;
-            padding: 12px 15px;
-            margin: 8px 0;
-            background: white;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
+        /* 上传区域 */
+        .upload-area {
+            border: 2px dashed rgba(0, 210, 255, 0.5);
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
             cursor: pointer;
+            transition: all 0.3s;
+            margin: 20px 0;
+        }
+        
+        .upload-area:hover {
+            border-color: #00d2ff;
+            background: rgba(0, 210, 255, 0.05);
+        }
+        
+        .upload-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        
+        .upload-preview {
+            width: 100%;
+            max-height: 300px;
+            border-radius: 12px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .upload-preview video {
+            width: 100%;
+            border-radius: 12px;
+        }
+        
+        /* 模型分析 */
+        .analysis-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .analysis-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .analysis-item:last-child {
+            border-bottom: none;
+        }
+        
+        .analysis-label {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .analysis-value {
+            font-weight: 600;
+        }
+        
+        .analysis-value.high { color: #eb3349; }
+        .analysis-value.medium { color: #f45c43; }
+        .analysis-value.low { color: #38ef7d; }
+        
+        /* 设备卡片 */
+        .device-card {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            margin: 12px 0;
             transition: all 0.3s;
         }
         
-        .option:hover {
-            border-color: #667eea;
-            background: #f5f5ff;
+        .device-card.connected {
+            border: 1px solid #38ef7d;
+            background: rgba(56, 239, 125, 0.1);
         }
         
-        .option.selected {
-            border-color: #667eea;
-            background: #667eea;
-            color: white;
+        .device-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 210, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 15px;
         }
         
-        /* 风险等级样式 */
+        .device-info {
+            flex: 1;
+        }
+        
+        .device-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .device-status {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .device-status.connected {
+            color: #38ef7d;
+        }
+        
+        /* 健康数据 */
+        .health-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .metric-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00d2ff 0%, #38ef7d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .metric-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 5px;
+        }
+        
+        /* 建议追踪 */
+        .suggestion-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #00d2ff;
+        }
+        
+        .suggestion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .suggestion-tag {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: rgba(0, 210, 255, 0.2);
+            color: #00d2ff;
+        }
+        
+        .suggestion-tag.done {
+            background: rgba(56, 239, 125, 0.2);
+            color: #38ef7d;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .action-btn.done {
+            background: rgba(56, 239, 125, 0.2);
+            color: #38ef7d;
+        }
+        
+        .action-btn.remind {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+        
+        /* 医院对接 */
+        .hospital-card {
+            background: linear-gradient(135deg, rgba(235, 51, 73, 0.2) 0%, rgba(244, 92, 67, 0.2) 100%);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid rgba(235, 51, 73, 0.3);
+        }
+        
+        .hospital-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .hospital-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(235, 51, 73, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        
+        .hospital-name {
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .hospital-distance {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .hospital-services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .service-tag {
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        /* 风险等级 */
         .risk-level {
             text-align: center;
             padding: 30px;
@@ -134,8 +372,7 @@
         }
         
         .risk-low {
-            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
-            color: white;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
         }
         
         .risk-medium {
@@ -144,8 +381,7 @@
         }
         
         .risk-high {
-            background: linear-gradient(135deg, #cb2d3e 0%, #ef473a 100%);
-            color: white;
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
         }
         
         .risk-icon {
@@ -154,141 +390,117 @@
         }
         
         .risk-title {
-            font-size: 28px;
+            font-size: 24px;
             font-weight: bold;
             margin-bottom: 10px;
         }
         
-        /* 情绪记录样式 */
-        .mood-entry {
-            display: flex;
-            align-items: center;
-            padding: 15px;
-            margin: 10px 0;
-            background: #f9f9f9;
-            border-radius: 10px;
-        }
-        
-        .mood-icon {
-            font-size: 30px;
-            margin-right: 15px;
-        }
-        
-        .mood-info {
-            flex: 1;
-        }
-        
-        .mood-date {
-            color: #999;
-            font-size: 12px;
-        }
-        
-        .mood-chart {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-around;
-            height: 150px;
-            padding: 20px;
-            background: #f9f9f9;
-            border-radius: 15px;
-            margin: 20px 0;
-        }
-        
-        .chart-bar {
-            width: 30px;
-            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
-            border-radius: 5px 5px 0 0;
-            transition: height 0.5s;
-        }
-        
-        .chart-label {
-            text-align: center;
-            font-size: 12px;
-            color: #999;
-            margin-top: 5px;
-        }
-        
-        /* AI 建议样式 */
-        .suggestion-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 25px;
-            border-radius: 15px;
+        /* 进度条 */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
             margin: 15px 0;
+            overflow: hidden;
         }
         
-        .suggestion-title {
-            font-weight: bold;
-            margin-bottom: 10px;
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d2ff 0%, #38ef7d 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        /* 加载动画 */
+        .loading {
             display: flex;
+            justify-content: center;
             align-items: center;
+            padding: 40px;
         }
         
-        /* 动画 */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #00d2ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
         }
         
-        .card {
-            animation: fadeIn 0.5s ease;
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
         
         .subtitle {
             text-align: center;
-            color: #999;
-            margin-bottom: 30px;
-        }
-        
-        .features {
-            margin: 20px 0;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 24px;
+            font-size: 14px;
         }
         
         .feature {
             display: flex;
             align-items: center;
-            padding: 15px;
+            padding: 14px;
             margin: 10px 0;
-            background: #f9f9f9;
-            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
         }
         
         .feature-icon {
             font-size: 24px;
-            margin-right: 15px;
+            margin-right: 14px;
         }
         
-        .progress-dots {
+        /* 表单 */
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #00d2ff;
+        }
+        
+        .tabs {
             display: flex;
-            justify-content: center;
-            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 20px;
         }
         
-        .dot {
-            width: 10px;
-            height: 10px;
-            background: #ddd;
-            border-radius: 50%;
-            margin: 0 5px;
-        }
-        
-        .dot.active {
-            background: #667eea;
-        }
-        
-        .emergency-card {
-            background: #ffebee;
-            border: 2px solid #f44336;
-            padding: 20px;
-            border-radius: 15px;
+        .tab {
+            flex: 1;
+            padding: 10px;
             text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
         }
         
-        .emergency-number {
-            font-size: 24px;
-            font-weight: bold;
-            color: #f44336;
-            margin: 15px 0;
+        .tab.active {
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
         }
     </style>
 </head>
@@ -297,298 +509,431 @@
         <!-- 首页 -->
         <div id="page-home" class="page active">
             <div class="card">
-                <h1>🌱 AI 青少年心理健康平台</h1>
-                <p class="subtitle">Demo 级演示</p>
+                <h1>🧠 AI 青少年心理健康平台</h1>
+                <p class="subtitle">智能心理评估 · 设备数据接入 · 全程追踪建议</p>
                 
-                <p>这是一个专注于青少年心理健康的智能平台，通过 AI 技术为您提供：</p>
-                
-                <div class="features">
-                    <div class="feature">
-                        <span class="feature-icon">📝</span>
-                        <span>专业心理评估</span>
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">📊</span>
-                        <span>日常情绪监测</span>
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">🤖</span>
-                        <span>AI 智能介入建议</span>
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">🏥</span>
-                        <span>专业转诊支持</span>
-                    </div>
+                <div class="feature">
+                    <span class="feature-icon">🎥</span>
+                    <span>视频上传 + AI 多模态分析</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">⌚</span>
+                    <span>手环/手表/手机数据接入</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">📊</span>
+                    <span>AI 建议使用追踪</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🏥</span>
+                    <span>互联网医院直连挂号</span>
                 </div>
                 
-                <p style="margin-top: 20px; font-size: 14px; color: #999;">
+                <p style="margin-top: 20px; font-size: 13px; color: rgba(255,255,255,0.5);">
                     ⚠️ 本 Demo 仅用于演示，不涉及医学诊断
                 </p>
                 
-                <button class="btn" onclick="goTo('assessment')">开始评估</button>
+                <button class="btn" onclick="goTo('assessment')">开始智能评估</button>
             </div>
         </div>
         
-        <!-- 心理评估页 -->
+        <!-- 心理评估 - 视频上传 -->
         <div id="page-assessment" class="page">
             <div class="card">
-                <h2>📝 初始心理评估</h2>
-                <p>请根据您最近一周的情况选择最符合的选项</p>
+                <h2>🎥 视频心理评估</h2>
+                <p>请录制或上传一段 30 秒以内的视频，AI 将通过表情、语音、语调等多模态分析您的心理状态</p>
                 
-                <div class="progress-dots">
-                    <span class="dot active"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
+                <div class="upload-area" onclick="document.getElementById('videoInput').click()">
+                    <div class="upload-icon">📹</div>
+                    <p>点击上传视频 或 录制新视频</p>
+                    <p style="font-size: 12px; color: rgba(255,255,255,0.5);">支持 MP4, MOV 格式，最大 50MB</p>
+                    <input type="file" id="videoInput" accept="video/*" style="display: none;" onchange="handleVideoUpload(event)">
                 </div>
                 
-                <div class="question">
-                    <div class="question-title">1. 最近一周，您的心情总体来说：</div>
-                    <label class="option" onclick="selectOption(this, 1)">大部分时间都很好</label>
-                    <label class="option" onclick="selectOption(this, 2)">有时好，有时不好</label>
-                    <label class="option" onclick="selectOption(this, 3)">大部分时间不太好</label>
-                    <label class="option" onclick="selectOption(this, 4)">一直都很糟糕</label>
+                <div id="videoPreview" class="upload-preview">
+                    <video id="previewVideo" controls></video>
                 </div>
                 
-                <div class="question">
-                    <div class="question-title">2. 您是否经常感到焦虑或担心？</div>
-                    <label class="option" onclick="selectOption(this, 1)">很少</label>
-                    <label class="option" onclick="selectOption(this, 2)">偶尔会有</label>
-                    <label class="option" onclick="selectOption(this, 3)">经常感到焦虑</label>
-                    <label class="option" onclick="selectOption(this, 4)">一直都很焦虑</label>
+                <div id="analysisSection" style="display: none;">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                    </div>
+                    <p style="text-align: center;">AI 正在分析视频中...</p>
                 </div>
                 
-                <div class="question">
-                    <div class="question-title">3. 您的睡眠质量如何？</div>
-                    <label class="option" onclick="selectOption(this, 1)">很好</label>
-                    <label class="option" onclick="selectOption(this, 2)">还可以</label>
-                    <label class="option" onclick="selectOption(this, 3)">不太好</label>
-                    <label class="option" onclick="selectOption(this, 4)">很差</label>
+                <div id="analysisResult" style="display: none;">
+                    <div class="analysis-box">
+                        <h3 style="margin-bottom: 15px;">📊 多模态分析结果</h3>
+                        
+                        <div class="analysis-item">
+                            <span class="analysis-label">表情稳定性</span>
+                            <span class="analysis-value low">良好</span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-label">语音情感倾向</span>
+                            <span class="analysis-value medium">略消极</span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-label">语调变化</span>
+                            <span class="analysis-value low">平稳</span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-label">眼神专注度</span>
+                            <span class="analysis-value low">正常</span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-label">整体心理状态</span>
+                            <span class="analysis-value medium">需要关注</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" onclick="goTo('risk')">查看风险评估</button>
                 </div>
                 
-                <button class="btn" onclick="submitAssessment()">提交评估</button>
                 <button class="btn btn-secondary" onclick="goTo('home')">返回</button>
             </div>
         </div>
         
-        <!-- 风险等级页 -->
+        <!-- 风险等级 -->
         <div id="page-risk" class="page">
             <div class="card">
-                <h2>📊 您的风险等级</h2>
+                <h2>📊 综合风险评估</h2>
                 
-                <div class="risk-level risk-low" id="risk-display">
-                    <div class="risk-icon">😊</div>
-                    <div class="risk-title">低风险</div>
-                    <p>您的心理状态整体良好继续保持健康的生活习惯</p>
+                <div class="risk-level risk-medium">
+                    <div class="risk-icon">😐</div>
+                    <div class="risk-title">中度风险</div>
+                    <p>建议关注自身心理状态</p>
                 </div>
                 
-                <div style="margin-top: 20px;">
-                    <h3>评估摘要：</h3>
-                    <p>• 情绪状态：良好</p>
-                    <p>• 焦虑程度：低</p>
-                    <p>• 睡眠质量：正常</p>
+                <div class="analysis-box">
+                    <div class="analysis-item">
+                        <span class="analysis-label">视频分析得分</span>
+                        <span class="analysis-value medium">65分</span>
+                    </div>
+                    <div class="analysis-item">
+                        <span class="analysis-label">设备数据分析</span>
+                        <span class="analysis-value low">正常</span>
+                    </div>
+                    <div class="analysis-item">
+                        <span class="analysis-label">问卷评估</span>
+                        <span class="analysis-value medium">需关注</span>
+                    </div>
                 </div>
                 
-                <button class="btn" onclick="goTo('monitor')">进入日常监测</button>
-                <button class="btn btn-secondary" onclick="goTo('home')">返回首页</button>
+                <p style="font-size: 13px; color: rgba(255,255,255,0.6);">
+                    💡 综合多项指标评估，建议持续监测并使用 AI 建议
+                </p>
+                
+                <button class="btn" onclick="goTo('devices')">连接监测设备</button>
+                <button class="btn btn-secondary" onclick="goTo('assessment')">重新评估</button>
             </div>
         </div>
         
-        <!-- 日常监测页 -->
-        <div id="page-monitor" class="page">
+        <!-- 设备连接 -->
+        <div id="page-devices" class="page">
             <div class="card">
-                <h2>📊 日常心理监测</h2>
-                <p>记录今日情绪</p>
+                <h2>⌚ 连接监测设备</h2>
+                <p>连接您的智能设备，自动采集心理相关数据</p>
                 
-                <div class="question">
-                    <div class="question-title">今天您的心情是：</div>
-                    <label class="option" onclick="selectMood('😊')">😊 开心</label>
-                    <label class="option" onclick="selectMood('😐')">😐 一般</label>
-                    <label class="option" onclick="selectMood('😔')">😔 难过</label>
-                    <label class="option" onclick="selectMood('😰')">😰 焦虑</label>
-                    <label class="option" onclick="selectMood('😤')">😤 生气</label>
+                <div class="device-card" onclick="connectDevice(this, 'watch')">
+                    <div class="device-icon">⌚</div>
+                    <div class="device-info">
+                        <div class="device-name">智能手表</div>
+                        <div class="device-status">未连接</div>
+                    </div>
+                    <span>➜</span>
                 </div>
                 
-                <h3 style="margin: 20px 0;">本周情绪趋势</h3>
-                <div class="mood-chart">
-                    <div>
-                        <div class="chart-bar" style="height: 80px;"></div>
-                        <div class="chart-label">周一</div>
+                <div class="device-card" onclick="connectDevice(this, 'band')">
+                    <div class="device-icon">📟</div>
+                    <div class="device-info">
+                        <div class="device-name">运动手环</div>
+                        <div class="device-status">未连接</div>
                     </div>
-                    <div>
-                        <div class="chart-bar" style="height: 100px;"></div>
-                        <div class="chart-label">周二</div>
-                    </div>
-                    <div>
-                        <div class="chart-bar" style="height: 70px;"></div>
-                        <div class="chart-label">周三</div>
-                    </div>
-                    <div>
-                        <div class="chart-bar" style="height: 90px;"></div>
-                        <div class="chart-label">周四</div>
-                    </div>
-                    <div>
-                        <div class="chart-bar" style="height: 60px;"></div>
-                        <div class="chart-label">周五</div>
-                    </div>
-                    <div>
-                        <div class="chart-bar" style="height: 85px;"></div>
-                        <div class="chart-label">周六</div>
-                    </div>
-                    <div>
-                        <div class="chart-bar" style="height: 75px;"></div>
-                        <div class="chart-label">周日</div>
-                    </div>
+                    <span>➜</span>
                 </div>
                 
-                <h3 style="margin: 20px 0;">最近记录</h3>
-                <div class="mood-entry">
-                    <span class="mood-icon">😊</span>
-                    <div class="mood-info">
-                        <div>心情良好</div>
-                        <div class="mood-date">今天 09:30</div>
+                <div class="device-card" onclick="connectDevice(this, 'phone')">
+                    <div class="device-icon">📱</div>
+                    <div class="device-info">
+                        <div class="device-name">手机健康</div>
+                        <div class="device-status">未连接</div>
                     </div>
-                </div>
-                <div class="mood-entry">
-                    <span class="mood-icon">😐</span>
-                    <div class="mood-info">
-                        <div>有点疲惫</div>
-                        <div class="mood-date">昨天 22:15</div>
-                    </div>
+                    <span>➜</span>
                 </div>
                 
-                <button class="btn" onclick="goTo('suggestion')">查看 AI 建议</button>
+                <div class="device-card" onclick="connectDevice(this, 'ring')">
+                    <div class="device-icon">💍</div>
+                    <div class="device-info">
+                        <div class="device-name">智能戒指</div>
+                        <div class="device-status">未连接</div>
+                    </div>
+                    <span>➜</span>
+                </div>
+                
+                <div id="healthData" style="display: none;">
+                    <h3 style="margin: 25px 0 15px;">📈 今日健康数据</h3>
+                    
+                    <div class="health-metrics">
+                        <div class="metric-card">
+                            <div class="metric-value">7.2h</div>
+                            <div class="metric-label">平均睡眠</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">72</div>
+                            <div class="metric-label">静息心率</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">85%</div>
+                            <div class="metric-label">血氧饱和度</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">中等</div>
+                            <div class="metric-label">压力指数</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                    <p style="text-align: center; font-size: 13px;">数据同步率 75%</p>
+                    
+                    <button class="btn" onclick="goTo('suggestion')">查看 AI 建议</button>
+                </div>
+                
                 <button class="btn btn-secondary" onclick="goTo('risk')">返回</button>
             </div>
         </div>
         
-        <!-- AI 建议页 -->
+        <!-- AI 建议与追踪 -->
         <div id="page-suggestion" class="page">
             <div class="card">
-                <h2>🤖 AI 介入建议</h2>
+                <h2>💡 AI 建议与追踪</h2>
                 
-                <div class="suggestion-card">
-                    <div class="suggestion-title">
-                        <span style="margin-right: 10px;">💡</span>
-                        今日建议
-                    </div>
-                    <p>根据您的情绪记录，建议您：</p>
-                    <p>• 今天天气很好，可以出去散步晒晒太阳</p>
-                    <p>• 尝试进行 10 分钟的深呼吸练习</p>
-                    <p>• 可以找朋友聊聊天，分享一下心情</p>
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('active')">进行中</div>
+                    <div class="tab" onclick="switchTab('completed')">已完成</div>
                 </div>
                 
-                <div class="suggestion-card">
-                    <div class="suggestion-title">
-                        <span style="margin-right: 10px;">📖</span>
-                        心理小知识
+                <div id="activeSuggestions">
+                    <div class="suggestion-card">
+                        <div class="suggestion-header">
+                            <span>🧘 深呼吸练习</span>
+                            <span class="suggestion-tag">进行中</span>
+                        </div>
+                        <p>4-7-8 呼吸法：吸气4秒 → 屏息7秒 → 呼气8秒，重复3次</p>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.5);">建议时间：今日 15:00</p>
+                        
+                        <div class="action-buttons">
+                            <button class="action-btn done" onclick="markDone(this)">✓ 已完成</button>
+                            <button class="action-btn remind" onclick="setReminder(this)">⏰ 稍后提醒</button>
+                        </div>
                     </div>
-                    <p>研究发现，每天保持 7-8 小时睡眠有助于情绪稳定。规律的运动可以有效降低焦虑水平。</p>
+                    
+                    <div class="suggestion-card">
+                        <div class="suggestion-header">
+                            <span>🚶 户外散步</span>
+                            <span class="suggestion-tag">进行中</span>
+                        </div>
+                        <p>今日天气晴朗，建议下午 17:00-18:00 进行 30 分钟户外散步，晒晒太阳有助于调节情绪</p>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.5);">目标：6000 步</p>
+                        
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%;"></div>
+                        </div>
+                        <p style="text-align: center; font-size: 12px;">当前：2400 步</p>
+                        
+                        <div class="action-buttons">
+                            <button class="action-btn done" onclick="markDone(this)">✓ 已完成</button>
+                            <button class="action-btn remind" onclick="setReminder(this)">⏰ 稍后提醒</button>
+                        </div>
+                    </div>
+                    
+                    <div class="suggestion-card">
+                        <div class="suggestion-header">
+                            <span>📞 与朋友交流</span>
+                            <span class="suggestion-tag">进行中</span>
+                        </div>
+                        <p>建议与家人或朋友进行 15 分钟以上的面对面交流，分享今日心情</p>
+                        
+                        <div class="action-buttons">
+                            <button class="action-btn done" onclick="markDone(this)">✓ 已完成</button>
+                            <button class="action-btn remind" onclick="setReminder(this)">⏰ 稍后提醒</button>
+                        </div>
+                    </div>
                 </div>
                 
-                <div class="suggestion-card">
-                    <div class="suggestion-title">
-                        <span style="margin-right: 10px;">🧘</span>
-                        放松练习
+                <div id="completedSuggestions" style="display: none;">
+                    <div class="suggestion-card" style="opacity: 0.7;">
+                        <div class="suggestion-header">
+                            <span>🌅 晨间冥想</span>
+                            <span class="suggestion-tag done">✓ 已完成</span>
+                        </div>
+                        <p>今早 7:00 完成的晨间冥想，用时 10 分钟</p>
                     </div>
-                    <p>尝试 4-7-8 呼吸法：吸气 4 秒，屏住呼吸 7 秒，呼气 8 秒，重复 3 次。</p>
+                    
+                    <div class="suggestion-card" style="opacity: 0.7;">
+                        <div class="suggestion-header">
+                            <span>🥗 健康饮食</span>
+                            <span class="suggestion-tag done">✓ 已完成</span>
+                        </div>
+                        <p>今日三餐已记录，饮食均衡</p>
+                    </div>
                 </div>
                 
-                <button class="btn" onclick="goTo('home')">完成</button>
-                <button class="btn btn-secondary" onclick="goTo('monitor')">返回监测</button>
+                <button class="btn btn-secondary" onclick="goTo('devices')">返回设备</button>
             </div>
         </div>
         
-        <!-- 高风险转诊页 -->
-        <div id="page-emergency" class="page">
+        <!-- 医院转诊 -->
+        <div id="page-hospital" class="page">
             <div class="card">
-                <h2>🏥 专业帮助</h2>
+                <h2>🏥 专业医疗支持</h2>
+                <p>根据您的评估结果，建议您获取专业医疗帮助</p>
                 
-                <div class="emergency-card">
-                    <div style="font-size: 50px;">🆘</div>
-                    <h3>建议寻求专业帮助</h3>
-                    <p>您的评估结果显示可能需要专业心理支持</p>
+                <div class="hospital-card">
+                    <div class="hospital-header">
+                        <div class="hospital-icon">🏥</div>
+                        <div>
+                            <div class="hospital-name">北京安定医院</div>
+                            <div class="hospital-distance">三甲专科 · 距您 5.2km</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 13px;">精神卫生专科医院，擅长青少年心理健康</p>
+                    <div class="hospital-services">
+                        <span class="service-tag">✓ 青少年心理</span>
+                        <span class="service-tag">✓ 远程问诊</span>
+                        <span class="service-tag">✓ 绿色通道</span>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn done" style="background: #eb3349; color: white;">📞 立即挂号</button>
+                        <button class="action-btn" style="background: rgba(255,255,255,0.1); color: white;">💬 在线问诊</button>
+                    </div>
                 </div>
                 
-                <div style="margin: 20px 0;">
-                    <h3>推荐行动：</h3>
-                    <p>• 联系学校心理老师</p>
-                    <p>• 前往医院心理科就诊</p>
-                    <p>• 拨打心理援助热线</p>
+                <div class="hospital-card">
+                    <div class="hospital-header">
+                        <div class="hospital-icon">🏨</div>
+                        <div>
+                            <div class="hospital-name">互联网医院平台</div>
+                            <div class="hospital-distance">在线问诊 · 随时可用</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 13px;">足不出户，在线问诊专业心理医生</p>
+                    <div class="hospital-services">
+                        <span class="service-tag">✓ 视频问诊</span>
+                        <span class="service-tag">✓ 电子处方</span>
+                        <span class="service-tag">✓ 送药到家</span>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn done" style="background: #00d2ff; color: white;">🚀 发起问诊</button>
+                    </div>
                 </div>
                 
-                <div class="emergency-number">
-                    📞 24小时援助热线：400-161-9995
+                <div style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 15px; margin-top: 15px;">
+                    <p style="margin-bottom: 10px; font-weight: 600;">📞 紧急热线</p>
+                    <p style="color: #eb3349; font-size: 18px; font-weight: bold;">400-161-9995</p>
+                    <p style="font-size: 12px; color: rgba(255,255,255,0.5);">24小时心理援助热线</p>
                 </div>
                 
-                <p style="font-size: 14px; color: #999;">
-                    如果您有立即的危险，请拨打 120 或前往最近医院急诊
-                </p>
-                
-                <button class="btn" onclick="goTo('home')">返回首页</button>
+                <button class="btn btn-secondary" onclick="goTo('suggestion')">返回建议</button>
             </div>
         </div>
     </div>
     
     <script>
         let currentAnswers = {};
-        let currentMood = null;
+        let connectedDevices = new Set();
         
         function goTo(pageId) {
-            // 隐藏所有页面
             document.querySelectorAll('.page').forEach(page => {
                 page.classList.remove('active');
             });
-            // 显示目标页面
             document.getElementById('page-' + pageId).classList.add('active');
         }
         
-        function selectOption(element, value) {
-            // 取消同组其他选项的选中状态
-            const siblings = element.parentElement.querySelectorAll('.option');
-            siblings.forEach(opt => opt.classList.remove('selected'));
-            // 选中当前选项
-            element.classList.add('selected');
-            // 记录答案
-            const questionIndex = Array.from(element.parentElement.parentElement.children).indexOf(element.parentElement);
-            currentAnswers[questionIndex] = value;
+        function handleVideoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const preview = document.getElementById('videoPreview');
+            const video = document.getElementById('previewVideo');
+            const analysisSection = document.getElementById('analysisSection');
+            const analysisResult = document.getElementById('analysisResult');
+            
+            const url = URL.createObjectURL(file);
+            video.src = url;
+            preview.style.display = 'block';
+            
+            // 模拟视频上传和分析
+            setTimeout(() => {
+                analysisSection.style.display = 'block';
+                preview.style.display = 'none';
+                
+                setTimeout(() => {
+                    analysisSection.style.display = 'none';
+                    analysisResult.style.display = 'block';
+                }, 2500);
+            }, 500);
         }
         
-        function selectMood(mood) {
-            currentMood = mood;
-            alert('已记录您今天的心情：' + mood);
-        }
-        
-        function submitAssessment() {
-            // 模拟计算风险等级
-            let total = 0;
-            Object.values(currentAnswers).forEach(v => total += v);
-            
-            const riskDisplay = document.getElementById('risk-display');
-            
-            if (total <= 5) {
-                riskDisplay.className = 'risk-level risk-low';
-                riskDisplay.innerHTML = `
-                    <div class="risk-icon">😊</div>
-                    <div class="risk-title">低风险</div>
-                    <p>您的心理状态整体良好，请继续保持</p>
-                `;
-            } else if (total <= 8) {
-                riskDisplay.className = 'risk-level risk-medium';
-                riskDisplay.innerHTML = `
-                    <div class="risk-icon">😐</div>
-                    <div class="risk-title">中风险</div>
-                    <p>建议关注自身情绪变化，必要时寻求帮助</p>
-                `;
-            } else {
-                riskDisplay.className = 'risk-level risk-high';
-                riskDisplay.innerHTML = `
-                    <div class="risk-icon">😰</div>
-                    <div class="risk-title">高风险</div>
-                    <p>建议尽快寻求专业心理支持</p>
-                `;
+        function connectDevice(element, type) {
+            if (connectedDevices.has(type)) {
+                return; // 已连接
             }
             
-            goTo('risk');
+            // 模拟连接过程
+            const status = element.querySelector('.device-status');
+            status.textContent = '连接中...';
+            
+            setTimeout(() => {
+                connectedDevices.add(type);
+                element.classList.add('connected');
+                status.textContent = '✓ 已连接';
+                status.classList.add('connected');
+                
+                // 显示健康数据
+                if (connectedDevices.size >= 1) {
+                    document.getElementById('healthData').style.display = 'block';
+                }
+            }, 1500);
+        }
+        
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (tab === 'active') {
+                document.getElementById('activeSuggestions').style.display = 'block';
+                document.getElementById('completedSuggestions').style.display = 'none';
+            } else {
+                document.getElementById('activeSuggestions').style.display = 'none';
+                document.getElementById('completedSuggestions').style.display = 'block';
+            }
+        }
+        
+        function markDone(button) {
+            const card = button.closest('.suggestion-card');
+            const tag = card.querySelector('.suggestion-tag');
+            
+            tag.classList.add('done');
+            tag.textContent = '✓ 已完成';
+            button.textContent = '✓ 已完成';
+            button.disabled = true;
+            button.style.opacity = '0.5';
+            
+            // 可以添加动画效果
+            card.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                card.style.transform = 'scale(1)';
+            }, 200);
+        }
+        
+        function setReminder(button) {
+            alert('⏰ 已设置提醒，30 分钟后提醒您');
+            button.textContent = '⏰ 已提醒';
+            button.disabled = true;
         }
     </script>
 </body>
